@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 💖</title>
+<style>
+body{
+    background: linear-gradient(120deg, #0f0c29, #302b63, #24243e);
+    font-family: Arial;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.card{
+    background: rgba(0,0,0,0.5);
+    padding:20px;
+    border-radius:15px;
+    margin:20px auto;
+    max-width:600px;
+}
+
+button{
+    margin-top:10px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff1f4b;
+    transform:scale(1.05);
+}
+
+#siguiente{
+    display:none;
+    margin-top:30px;
+    font-size:18px;
+}
+
+#mensajeFinal{
+    display:none;
+    background: rgba(0,0,0,0.6);
+    padding:25px;
+    border-radius:20px;
+    margin-top:30px;
+    font-size:18px;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Perdóname amor 💖</h1>
+
+<audio id="music" src="Music/WhatsApp Video 2026-01-06 at 1.01.31 PM.mp3"></audio>
+
+<div class="card">
+    <p>Perdón por todo… ¿me perdonas?</p>
+    <button onclick="seleccionar(this)">Sí</button>
+</div>
+
+<div class="card">
+    <p>Prometo ser mejor novio, perdón, déjame mejorar</p>
+    <button onclick="seleccionar(this)">Sí</button>
+</div>
+
+<div class="card">
+    <p>Pídeme lo que quieras pero no me dejes</p>
+    <button onclick="seleccionar(this)">Sí</button>
+</div>
+
+<div class="card">
+    <p>Haré que seas la mujer más amada del mundo, ¿aceptas?</p>
+    <button onclick="seleccionar(this)">Sí</button>
+</div>
+
+<div class="card">
+    <p>Quiero prometerte que seas la niña más feliz a mi lado</p>
+    <button onclick="seleccionar(this)">Sí</button>
+</div>
+
+<div class="card">
+    <p>Te pido que jamás me dejes</p>
+    <button onclick="seleccionar(this)">Sí</button>
+</div>
+
+<div class="card">
+    <p>Pídeme lo que quieras, pero no me dejes por favor</p>
+    <button onclick="seleccionar(this)">Sí</button>
+</div>
+
+<button id="siguiente" onclick="mostrarMensaje()">💖 Siguiente 💖</button>
+
+<div id="mensajeFinal">
+    Te amo… sé que a veces soy tonto, pero te quiero pedir que estés conmigo el resto de mi vida.  
+    Sé que a veces soy un mal novio, pero te pido que me dejes mejorar, te lo pido.  
+    Si quieres hablarme yo te escucho, pídeme todo amor, cualquier cosa la hago,  
+    pero no quiero vivir sin vos.  
+
+    No me dejes solo amor, sos la niña que más amo y la verdad no soporto estar sin ti.  
+    Por favor déjame estar a tu lado mi bebé.  
+    No dejes que las palabras de ese pelón bobo te afecten,  
+    porque para mí sos mi reina y mi princesa.  
+    Por favor estate conmigo amor te pido mi niña bella que podas entender el sufrimiento que me 
+    hace sentir cuando no estoy contigo, no quiero estar con nadie amor, solo contigo, dedique mi vida mi mayor amor
+    pero no me pidas que te deje o que no este contigo, porfa te lo suplico, mi niña sos la primera y ultima mujer que
+    amare toda mi vida, asi quedate conmigo por siempre te amo tanto, te mando besho, tu novio es tonto y torpepero el te ama
+    mas que nadie en el mundo, no te quiero perder por mi actitudes toda mala y mi forma se ser, supe hasta depues lo me quisiste 
+    decir y de verdad te pido perdon, podemos hablar como hemos echo simpre porfa te lo pido, no me tengas renconr ni tristeza ni lastima
+    ni nada quiero que me digas que si queres estar conmigo, no quiero un "ok" o u  "si" seco quiero que hablemos con amor con  cariño y con respecto
+    te lo pido no soy nadie para estarte dieciendo nada, por que soy mala persona pero esa mala persona quiere mejorar para ti porfvaor dejame entrar a tu corazon y jamas 
+    salirme, quiero estar contigo, contigo me siento feliz,seguro, y capaz de hacer cualquier cosa pero te pido que este conmigo amor porfa💖
+</div>
+
+<script>
+let seleccionados = 0;
+let musicaIniciada = false;
+const total = 7;
+
+function seleccionar(btn){
+    if(btn.classList.contains("ok")) return;
+
+    btn.classList.add("ok");
+    btn.textContent = "💖 Aceptado";
+    btn.style.background = "#4CAF50";
+    btn.disabled = true;
+    seleccionados++;
+
+    if(!musicaIniciada){
+        document.getElementById("music").play();
+        musicaIniciada = true;
+    }
+
+    if(seleccionados === total){
+        document.getElementById("siguiente").style.display = "inline-block";
+    }
+}
+
+function mostrarMensaje(){
+    document.getElementById("mensajeFinal").style.display = "block";
+    document.getElementById("siguiente").style.display = "none";
+}
+</script>
+
+</body>
+</html>
